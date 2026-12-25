@@ -1,0 +1,7 @@
+{
+    "name": "daren",
+    "authors": ["Nam_exx00"],
+    "copyright": "Copyright Nam_exx00 All Rights Reserved",
+    "license": "Apache-2.0",
+    "dflags": ["-boundscheck=on"]
+}
