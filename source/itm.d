@@ -26,4 +26,21 @@ struct Item {
         ulong[] vals;
         Item[] arr;
     }
+
+    bool opEquals(ref const Item other) const nothrow {
+        if (type != other.type) return false;
+        final switch (type) {
+            case Type.kw: case Type.text: return text == other.text;
+            case Type.num: return val == other.val;
+            case Type.expr: return arr == other.arr;
+        }
+    }
+
+    size_t toHash() const nothrow {
+        final switch (type) {
+            case Type.kw: case Type.text: return hashOf(text);
+            case Type.num: return hashOf(val);
+            case Type.expr: return hashOf(arr);
+        }
+    }
 }

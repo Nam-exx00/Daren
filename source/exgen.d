@@ -35,12 +35,16 @@ ubyte[] genex(string text, string[string] flags = new string[string]) {
 
 private void eval(Item[] expr) {
     foreach (item; expr) {
-        auto parts = item.arr;
+        auto parts = item.arr.dup;
         macros[Item(Type.kw, "bytes")] = Item(Type.num, val: result.length);
         macros[Item(Type.kw, "macros")] = Item(Type.num, val: macros.length);
-        auto op = parts[0].text;
-        if (op == "def") macros[parts[1]] = parts[2];
-        else try result ~= make(cast(ubyte)parts[1].val, immop[op]);
-        catch (RangeError) result ~= make(regop[op], 0b11);
+        foreach (ref part; parts) part = macros.get(part, part);
+        if (parts[0].type == Type.expr) eval(parts[0].arr);
+        else {
+            auto op = parts[0].text;
+            if (op == "def") macros[parts[1]] = parts[2];
+            else try result ~= make(cast(ubyte)parts[1].val, immop[op]);
+            catch (RangeError) result ~= make(regop[op], 0b11);
+        }
     }
 }
